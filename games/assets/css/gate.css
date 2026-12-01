@@ -5,7 +5,7 @@ html.gate-locked { overflow: hidden; background: #fcf9f1; }
 html.gate-locked body > :not(.gate) { visibility: hidden; }
 
 .gate {
-  --paper: #fcf9f1; --ink: #262524; --gold: #b98f45; --muted: #6b6963; --line: #d8d3c5; --floor: #ecebe6;
+  --paper: #fcf9f1; --ink: #262524; --gold: #b98f45; --muted: #6b6963; --line: #d8d3c5; --floor: #e4dfd1;
   --gate-font: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;
   position: fixed; inset: 0; z-index: 2000; height: 100svh;
   box-sizing: border-box; overflow: hidden; outline: none;
@@ -28,10 +28,14 @@ html.gate-locked body > :not(.gate) { visibility: hidden; }
 .gate__stagewrap { grid-area: stage; min-height: 0; margin: 8px 0; container-type: size; display: grid; place-items: center; }
 /* 縦長の画面では舞台を縦に伸ばし、上に延びた分は絵を見せる。物を置く床（下の正方形）の位置は変えない */
 .gate__stage { position: relative; width: min(100cqw, 100cqh); height: min(100cqh, 140cqw); container-type: inline-size; touch-action: none; overflow: hidden; }
-.gate__set { position: absolute; inset: 0; background: var(--floor); }
+/* 床：奥（絵の霞）は明るく、手前ほど少し沈んだ和紙の色 */
+.gate__set { position: absolute; inset: 0; background: linear-gradient(to bottom, #f5f4ea calc(100% - 38cqw), var(--floor) 100%); }
 .gate__backdrop {
   position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - 38cqw); display: block;
-  object-fit: cover; object-position: 70% 0; border-bottom: 1px solid var(--line);
+  object-fit: cover; object-position: 45% 15%;
+  /* 下の端は線で切らず、霞のように床へ溶かす */
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
   pointer-events: none; -webkit-user-drag: none;
 }
 .gate__play { position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 1; }
@@ -93,3 +97,9 @@ html.gate-locked body > :not(.gate) { visibility: hidden; }
   .gate__foot a { font-size: 11px; }
   .gate__status { font-size: 14px; text-wrap: balance; }
 }
+
+/* 点数（樽・升）：大きな数字と、ひとこと */
+.gate__status.has-score { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; row-gap: 2px; }
+.gate__score { display: inline-flex; align-items: baseline; gap: 6px; font-size: 15px; letter-spacing: .08em; }
+.gate__score b { font-size: 2.6em; line-height: 1; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.gate__note { font-size: 13px; font-weight: 400; }

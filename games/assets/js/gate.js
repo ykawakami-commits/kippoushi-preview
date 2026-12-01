@@ -91,13 +91,14 @@
       <p class="gate__status" aria-live="polite" data-status></p>
       <div class="gate__actions">
         <button class="gate__btn is-primary" type="button" data-main hidden></button>
+        <button class="gate__btn is-primary" type="button" data-enter hidden>入る</button>
         <button class="gate__btn is-primary" type="button" data-retry hidden>もう一度</button>
         <button class="gate__skip" type="button" data-skip hidden>ゲームをせずに入る</button>
       </div>
       <nav class="gate__foot" aria-label="法令に基づく表示"><a href="../index.html#/legal">販売者情報・特定商取引法に基づく表記</a><a href="../index.html#/alcohol">酒類販売管理者標識</a></nav>`;
     document.body.appendChild(gate);
     const q = s => gate.querySelector(s);
-    els = { ask: q('[data-ask]'), stage: q('[data-stage]'), play: q('[data-play]'), status: q('[data-status]'), main: q('[data-main]'), retry: q('[data-retry]'), skip: q('[data-skip]') };
+    els = { ask: q('[data-ask]'), stage: q('[data-stage]'), play: q('[data-play]'), status: q('[data-status]'), main: q('[data-main]'), retry: q('[data-retry]'), enter: q('[data-enter]'), skip: q('[data-skip]') };
 
     // 押す・離す（マウスも指も同じ）。舞台のボタン（おちょこ）の上では、ふつうのクリックに任せる。
     [els.stage, els.main].forEach(el => {
@@ -113,6 +114,7 @@
     });
     els.retry.addEventListener('click', startGame);
     els.skip.addEventListener('click', dismiss);
+    els.enter.addEventListener('click', dismiss);
 
     // キーボード：Space / Enter が主な操作。リンクや他のボタンの上では本来の動きに任せる。
     const keyed = e => e.key === ' ' || e.key === 'Enter';
@@ -136,12 +138,15 @@
     const r = run;
     const ctx = {
       status: setStatus, later, loop, img, rand, reduced,
-      win() { if (r === run) win(); },
+      win(res) { if (r === run) win(res); },
       lose() { if (r === run) lose(); }
     };
     els.play.innerHTML = '';
     els.retry.hidden = true;
+    els.retry.classList.add('is-primary');
+    els.enter.hidden = true;
     els.skip.hidden = true;
+    els.status.classList.remove('has-score');
     setStatus('');
     cur = REG[name](ctx);
     els.ask.textContent = cur.ask;
@@ -155,13 +160,30 @@
       later(() => {
         if (testState === 'fail') ctx.lose();
         else if (testState === 'clear') ctx.win();
+        else if (testState === 'score') ctx.win({ score: 88, note: '画面確認用の点数です。' });
         else if (cur && cur.demo) cur.demo();
       }, 400);
     }
   }
 
-  function win() {
+  // res = { score, note } を渡すゲーム（樽・升）は、判定の文ではなく点数を出し、「入る」で進む（2026-12-01 依頼）
+  function win(res) {
     els.main.hidden = true;
+    if (res && res.score != null) {
+      const s = document.createElement('span'), n = document.createElement('span');
+      s.className = 'gate__score';
+      s.innerHTML = '<span>スコア</span><b></b><span>点</span>';
+      s.querySelector('b').textContent = res.score;
+      n.className = 'gate__note';
+      n.textContent = res.note || '';
+      els.status.replaceChildren(s, n);
+      els.status.classList.add('has-score');
+      els.enter.hidden = false;
+      els.retry.hidden = false;
+      els.retry.classList.remove('is-primary');
+      els.enter.focus({ preventScroll: true });
+      return;
+    }
     setStatus(TEXT.clear);
     if (testState === 'clear') return;
     later(dismiss, 900);

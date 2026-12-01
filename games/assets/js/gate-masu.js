@@ -234,7 +234,10 @@
         if (state !== 'play') return;
         if (level >= OK_FROM) { // なみなみ。少し置いてから判定
           state = 'settle';
-          ctx.later(ctx.win, 500);
+          // 点数：合格ライン（90%）で60点、ふちぎりぎり（100%）で100点
+          const pct = Math.min(100, Math.round(level * 100));
+          const pts = Math.min(100, Math.round(60 + (Math.min(level, 1) - OK_FROM) * 400));
+          ctx.later(() => ctx.win({ score: pts, note: `升の${pct}%まで注げました。` }), 500);
         } else if (level > 0.02) {
           ctx.status('まだ注げます。なみなみまで。');
         }
