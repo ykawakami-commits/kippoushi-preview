@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf9f1">
+  <meta name="robots" content="noindex">
+  <title>吉法師のミニゲーム（試作）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/gate.css">
+  <link rel="stylesheet" href="assets/css/gate-kemari.css">
+  <link rel="stylesheet" href="assets/css/gate-taru.css">
+  <link rel="stylesheet" href="assets/css/gate-masu.css">
+  <style>
+    body { margin: 0; background: #fcf9f1; color: #262524; font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif; }
+    main { min-height: 100svh; display: grid; place-content: center; gap: 28px; padding: 40px 20px; text-align: center; box-sizing: border-box; }
+    h1 { margin: 0; font: 700 clamp(32px, 7vw, 56px)/1.3 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif; letter-spacing: .1em; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .links a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid #262524; color: #262524; font: 700 15px/1 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif; letter-spacing: .12em; text-decoration: none; }
+    .links a.primary { background: #262524; color: #fcf9f1; }
+  </style>
+  <script src="assets/js/images.js"></script>
+  <script src="assets/js/gate-kemari.js"></script>
+  <script src="assets/js/gate-taru.js"></script>
+  <script src="assets/js/gate-masu.js"></script>
+  <script src="assets/js/gate.js"></script>
+</head>
+<body>
+  <main id="main" tabindex="-1">
+    <h1>クリア！</h1>
+    <div class="links">
+      <a class="primary" id="again" href="play.html">もう一度遊ぶ</a>
+      <a href="index.html">ほかのゲームを選ぶ</a>
+    </div>
+  </main>
+  <script>
+    // 「もう一度」は同じゲームで開き直す
+    document.getElementById('again').href = 'play.html' + location.search;
+  </script>
+</body>
+</html>

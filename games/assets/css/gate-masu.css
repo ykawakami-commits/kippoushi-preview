@@ -1,0 +1,27 @@
+/* なみなみ：徳利の写真と、檜の木目を貼った升。色は墨・紙・金の透明度違いだけ。 */
+.gm image { pointer-events: none; }
+.gm-shadow { fill: rgb(38 37 36 / .3); }
+/* 面の明るさ（光は左上の奥から） */
+.gm-sh { stroke: none; }
+.gm-sh-front { fill: rgb(38 37 36 / .06); }
+.gm-sh-left { fill: rgb(38 37 36 / .24); }
+.gm-sh-rim { fill: rgb(252 249 241 / .22); }
+.gm-sh-back { fill: rgb(38 37 36 / .3); }
+.gm-sh-right { fill: rgb(38 37 36 / .16); }
+.gm-sh-floor { fill: rgb(38 37 36 / .4); }
+.gm-edge { fill: none; stroke: rgb(38 37 36 / .28); stroke-width: .6; stroke-linejoin: round; }
+.gm-edge.is-low { stroke: rgb(38 37 36 / .4); }
+.gm-edge.is-in { stroke: rgb(38 37 36 / .35); }
+/* 酒：沈んだ木肌を少し暗く黄ばませ、水面に奥の明るさを映す */
+.gm-tint { fill: rgb(185 143 69 / .2); }
+.gm-surf { fill: rgb(252 249 241 / .1); stroke: none; }
+.gm-refl { fill: rgb(255 255 255 / .4); }
+.gm-men { fill: none; stroke: rgb(255 255 255 / .75); stroke-width: .9; stroke-linejoin: round; }
+.gm-ripple { fill: none; stroke: rgb(255 255 255 / .9); stroke-width: .7; }
+.gm-brim { fill: rgb(252 249 241 / .2); stroke: rgb(255 255 255 / .8); stroke-width: .8; stroke-linejoin: round; }
+.gm-stream-edge { fill: none; stroke: rgb(185 143 69 / .25); stroke-width: 3.6; stroke-linecap: round; }
+.gm-stream-core { fill: none; stroke: rgb(255 255 255 / .7); stroke-width: 1.6; stroke-linecap: round; }
+/* こぼれ */
+.gm-sheet { fill: rgb(38 37 36 / .12); }
+.gm-streak { fill: rgb(185 143 69 / .34); stroke: rgb(255 255 255 / .35); stroke-width: .5; }
+.gm-puddle { fill: rgb(38 37 36 / .1); stroke: rgb(255 255 255 / .55); stroke-width: .7; }

@@ -1,0 +1,95 @@
+/* 入口のミニゲーム（3つ共通の枠）。各ゲームの見た目は gate-kemari.css / gate-taru.css / gate-masu.css。
+   色はサイトと同じ紙・墨・金と、写真と絵が持っている色だけ。影・グラデーション・角丸の箱は使わない。
+   文字は Noto Sans JP の 400 と 700 だけ。 */
+html.gate-locked { overflow: hidden; background: #fcf9f1; }
+html.gate-locked body > :not(.gate) { visibility: hidden; }
+
+.gate {
+  --paper: #fcf9f1; --ink: #262524; --gold: #b98f45; --muted: #6b6963; --line: #d8d3c5; --floor: #ecebe6;
+  --gate-font: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;
+  position: fixed; inset: 0; z-index: 2000; height: 100svh;
+  box-sizing: border-box; overflow: hidden; outline: none;
+  background: var(--paper); color: var(--ink); font-family: var(--gate-font); font-weight: 400;
+  padding: max(12px, env(safe-area-inset-top)) clamp(16px, 4vw, 32px) 0;
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+  grid-template-areas: "title" "ask" "stage" "status" "actions" "foot";
+  -webkit-user-select: none; user-select: none;
+}
+.gate *, .gate *::before, .gate *::after { box-sizing: border-box; }
+.gate.is-off { display: none; }
+.gate.is-leaving { transform: translateY(-100%); transition: transform .7s cubic-bezier(.7, 0, .2, 1); pointer-events: none; }
+
+.gate__title { grid-area: title; margin: 4px 0 0; font-size: clamp(24px, 6.6vw, 40px); font-weight: 700; line-height: 1.3; letter-spacing: .02em; }
+.gate__title span { display: block; }
+.gate__ask { grid-area: ask; margin: 8px 0 0; text-wrap: pretty; word-break: auto-phrase; font-size: 13px; line-height: 1.7; letter-spacing: .02em; }
+
+/* 舞台：奥に花見の絵を屏風のように立て、手前の床に実物の写真を置く */
+.gate__stagewrap { grid-area: stage; min-height: 0; margin: 8px 0; container-type: size; display: grid; place-items: center; }
+/* 縦長の画面では舞台を縦に伸ばし、上に延びた分は絵を見せる。物を置く床（下の正方形）の位置は変えない */
+.gate__stage { position: relative; width: min(100cqw, 100cqh); height: min(100cqh, 140cqw); container-type: inline-size; touch-action: none; overflow: hidden; }
+.gate__set { position: absolute; inset: 0; background: var(--floor); }
+.gate__backdrop {
+  position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - 38cqw); display: block;
+  object-fit: cover; object-position: 70% 0; border-bottom: 1px solid var(--line);
+  pointer-events: none; -webkit-user-drag: none;
+}
+.gate__play { position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 1; }
+.gate__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* 床に置いた物の足元の薄い影 */
+.gate__contact {
+  position: absolute; height: 4%; translate: -50% -50%;
+  border-radius: 50%; background: rgb(38 37 36 / .26); filter: blur(6px);
+  pointer-events: none;
+}
+
+.gate__status { grid-area: status; margin: 0; min-height: 2.9em; font-size: 15px; font-weight: 700; line-height: 1.5; }
+.gate__actions { grid-area: actions; min-height: 48px; padding-bottom: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+
+.gate__btn {
+  min-width: 44px; min-height: 48px; padding: 0 24px; border: 1px solid var(--ink); border-radius: 0;
+  background: transparent; color: var(--ink); font: 700 16px/1 var(--gate-font); cursor: pointer;
+  touch-action: none; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+}
+.gate__btn.is-primary { background: var(--ink); color: var(--paper); }
+.gate__skip {
+  min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--ink); cursor: pointer;
+  font: 400 14px/1 var(--gate-font); text-decoration: underline; text-underline-offset: 4px;
+}
+.gate__btn[hidden], .gate__skip[hidden] { display: none; }
+.gate :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.gate__foot { grid-area: foot; display: flex; flex-wrap: wrap; column-gap: 20px; border-top: 1px solid var(--ink); padding-bottom: env(safe-area-inset-bottom); }
+.gate__foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font: 400 12px/1.4 var(--gate-font); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- 横長の画面：左に文字、右に舞台 ---- */
+@media (min-aspect-ratio: 5/4) {
+  .gate {
+    padding: 0 clamp(24px, 3.6vw, 64px); column-gap: clamp(16px, 3vw, 48px);
+    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+    grid-template-rows: minmax(0, 1fr) auto auto auto auto minmax(0, 1fr) auto;
+    grid-template-areas: ". stage" "title stage" "ask stage" "status stage" "actions stage" ". stage" "foot foot";
+  }
+  .gate__title { font-size: clamp(30px, min(3.1vw, 7.5svh), 56px); line-height: 1.3; }
+  .gate__ask { margin-top: 20px; font-size: clamp(14px, 1.2vw, 18px); }
+  .gate__status { margin-top: 12px; font-size: clamp(15px, 1.3vw, 18px); }
+  .gate__actions { padding-bottom: 0; }
+  .gate__stagewrap { margin: 12px 0; }
+  .gate__stage { height: auto; aspect-ratio: 1; }
+}
+@media (min-aspect-ratio: 5/4) and (max-height: 480px) {
+  .gate__title { font-size: 24px; }
+  .gate__ask { margin-top: 8px; font-size: 12px; }
+  .gate__status { min-height: 2.4em; }
+}
+
+/* 動きを減らす設定：ゲームの動きは残し、揺れと幕の動きだけやめる */
+@media (prefers-reduced-motion: reduce) {
+  .gate.is-leaving { transform: none; opacity: 0; transition: opacity .3s linear; }
+}
+
+@media (max-width: 420px) {
+  .gate__foot { column-gap: 14px; }
+  .gate__foot a { font-size: 11px; }
+  .gate__status { font-size: 14px; text-wrap: balance; }
+}

@@ -1,0 +1,28 @@
+/* 樽割り：菰樽の写真の上に、ふた板（左右2枚）と木槌の写真を重ねる。
+   位置は樽の写真（900×870、無地の菰樽にラベルを巻いたもの）の座標から割り出した値。 */
+.gt { position: absolute; inset: 0; }
+.gt-shadow { left: 50%; top: 95%; width: 52%; }
+.gt-barrel { position: absolute; left: 23%; bottom: 5%; width: 54%; aspect-ratio: 900 / 870; }
+.gt-body { display: block; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+/* ふた板（竹のたがの内側の杉板）：写真の x109〜780・y9〜75。割れたあとは樽の中（内壁と酒の面）が見える */
+.gt-lid { position: absolute; left: 12.07%; width: 74.58%; top: 1.08%; height: 7.57%; }
+.gt-half { position: absolute; inset: 0; }
+.gt-half img { display: block; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+.gt-half.is-l { clip-path: inset(0 50% 0 0); transform-origin: 0 50%; }
+.gt-half.is-r { clip-path: inset(0 0 0 50%); transform-origin: 100% 50%; }
+.gt.is-split .gt-half { transition: translate .5s cubic-bezier(.2, .7, .3, 1), rotate .5s cubic-bezier(.2, .7, .3, 1); }
+.gt.is-split .gt-half.is-l { translate: -10% -210%; rotate: -16deg; }
+.gt.is-split .gt-half.is-r { translate: 10% -210%; rotate: 16deg; }
+/* 木槌：頭を下にして、ふたの真ん中の上で振り上げておく */
+.gt-swing {
+  position: absolute; left: 44%; top: 24.85%; width: 12%; aspect-ratio: 200 / 332;
+  transform: translate(10%, -42%) rotate(-12deg); transform-origin: 50% 85%;
+}
+.gt-mallet { display: block; width: 100%; height: 100%; rotate: 180deg; pointer-events: none; -webkit-user-drag: none; }
+/* 残り時間 */
+.gt-bar { position: absolute; left: 8%; right: 8%; bottom: 2%; height: 3px; background: rgb(38 37 36 / .12); }
+.gt-bar i { display: block; height: 100%; background: var(--ink); transform-origin: 0 50%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gt.is-split .gt-half { transition-duration: .2s; }
+}
