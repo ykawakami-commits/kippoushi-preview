@@ -130,7 +130,7 @@ html.gate-locked body > :not(.gate) { visibility: hidden; }
 @keyframes gate-result-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .gate__result { animation: none; } }
 
-/* 結果の札だけを見せる（2026-12-13）。法令表示の足元だけは残す */
-.gate.is-result .gate__title, .gate.is-result .gate__ask, .gate.is-result .gate__status, .gate.is-result .gate__actions { visibility: hidden; }
+/* 結果の札だけを見せる（2026-12-13）。法令表示の足元も隠す */
+.gate.is-result .gate__title, .gate.is-result .gate__ask, .gate.is-result .gate__status, .gate.is-result .gate__actions, .gate.is-result .gate__foot { visibility: hidden; }
 .gate__result { cursor: pointer; }
 .gate__result:focus { outline: none; }
