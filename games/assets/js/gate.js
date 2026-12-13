@@ -143,6 +143,7 @@
     };
     els.play.innerHTML = '';
     els.stage.querySelector('.gate__result')?.remove();
+    gate.classList.remove('is-result');
     els.retry.hidden = true;
     els.retry.classList.add('is-primary');
     els.enter.hidden = true;
@@ -177,6 +178,8 @@
     const card = document.createElement('div');
     card.className = 'gate__result';
     card.setAttribute('role', 'status');
+    card.tabIndex = 0;
+    card.setAttribute('aria-label', `${res.title} ${res.value}${res.unit}${res.caption}。${res.sub}。スコア${res.score}点。押すと入ります`);
     card.innerHTML = `<div class="gate__card">
         ${b ? `<img class="gate__card-art" src="${b.src}" srcset="${b.srcset}" sizes="(min-aspect-ratio: 5/4) 60vw, 92vw" width="${b.width}" height="${b.height}" alt="" draggable="false">` : ''}
         <div class="gate__res">
@@ -196,9 +199,16 @@
     els.main.hidden = true;
     if (res && res.score != null) {
       if (res.value != null) {
-        // 結果は札だけで伝える。下に説明の文は出さない（2026-12-13 依頼）。読み上げは札の role=status で
-        els.stage.appendChild(scoreCard(res));
+        // 結果は札だけで伝える。見出し・説明・ボタンも隠し、札をタップするか少し待てば入る（2026-12-13 依頼）
+        const card = scoreCard(res);
+        els.stage.appendChild(card);
         setStatus('');
+        gate.classList.add('is-result');
+        card.addEventListener('click', dismiss);
+        card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dismiss(); } });
+        card.focus({ preventScroll: true });
+        if (!testState) later(dismiss, 4000);
+        return;
       } else {
         const s = document.createElement('span'), n = document.createElement('span');
         s.className = 'gate__score';
