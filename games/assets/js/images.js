@@ -13,6 +13,11 @@
       srcset: `${dir}game-sakura-400.webp 400w, ${dir}game-sakura-768.webp 768w`,
       width: 768, height: 640, alt: ''
     },
+    gameScore: {
+      src: `${dir}game-score-1200.webp`,
+      srcset: `${dir}game-score-640.webp 640w, ${dir}game-score-1200.webp 1200w`,
+      width: 1200, height: 1048, alt: ''
+    },
     // 以下の4つは試作用の仮。参考にもらった他社の菰樽の写真から作った（樽の文字は消して吉法師の題字とラベルの絵を刷り込み、木槌と升の木目はふたの上の檜の円柱から）。
     // 自前の写真（何も載せていない菰樽、木槌、升）が届いたら差し替える。
     gameTaru: { src: `${dir}game-taru.webp`, width: 900, height: 870, alt: '菰樽。正面に、瓶の表ラベルと同じ絵柄を巻いている。' },

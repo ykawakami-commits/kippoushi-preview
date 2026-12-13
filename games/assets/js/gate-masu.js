@@ -56,7 +56,7 @@
   K.gateGames.masu = ctx => {
     let tok, el = {}, ripplePaths = [];
     let holding = false, state = 'play', frozen = false, pourT = 0, level = 0, tilt = 0;
-    let wob = 0, wobT = 0, spillT = 0, clock = 0, lastRipple = -1e9, ripples = [];
+    let t0 = 0, wob = 0, wobT = 0, spillT = 0, clock = 0, lastRipple = -1e9, ripples = [];
 
     function draw(pouring) {
       const ang = ANGLE * tilt, rad = ang * Math.PI / 180;
@@ -225,6 +225,7 @@
       down() {
         if (state !== 'play' || holding) return;
         holding = true;
+        if (!t0) t0 = performance.now(); // 注ぎはじめから数える
         ctx.status('');
       },
       up() {
@@ -237,7 +238,8 @@
           // 点数：合格ライン（90%）で60点、ふちぎりぎり（100%）で100点
           const pct = Math.min(100, Math.round(level * 100));
           const pts = Math.min(100, Math.round(60 + (Math.min(level, 1) - OK_FROM) * 400));
-          ctx.later(() => ctx.win({ score: pts, note: `升の${pct}%まで注げました。` }), 500);
+          const sec = (performance.now() - t0) / 1000;
+          ctx.later(() => ctx.win({ score: pts, title: 'なみなみ', value: pct, unit: '%', caption: 'まで注げました', sub: `注いだ時間 ${sec.toFixed(1)}秒`, note: `升の${pct}%まで、${sec.toFixed(1)}秒で注げました。` }), 500);
         } else if (level > 0.02) {
           ctx.status('まだ注げます。なみなみまで。');
         }

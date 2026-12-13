@@ -142,6 +142,7 @@
       lose() { if (r === run) lose(); }
     };
     els.play.innerHTML = '';
+    els.stage.querySelector('.gate__result')?.remove();
     els.retry.hidden = true;
     els.retry.classList.add('is-primary');
     els.enter.hidden = true;
@@ -160,24 +161,52 @@
       later(() => {
         if (testState === 'fail') ctx.lose();
         else if (testState === 'clear') ctx.win();
-        else if (testState === 'score') ctx.win({ score: 88, note: '画面確認用の点数です。' });
+        else if (testState === 'score') ctx.win(name === 'masu'
+          ? { score: 92, title: 'なみなみ', value: 98, unit: '%', caption: 'まで注げました', sub: '注いだ時間 3.4秒', note: '画面確認用です。' }
+          : { score: 88, title: '樽割り', value: '3.5', unit: '秒', caption: 'で割れました', sub: 'たたいた回数 26回', note: '画面確認用です。' });
         else if (cur && cur.demo) cur.demo();
       }, 400);
     }
   }
 
   // res = { score, note } を渡すゲーム（樽・升）は、判定の文ではなく点数を出し、「入る」で進む（2026-12-01 依頼）
+  // 2026-12-13：舞台の上に結果の札を出す。地は瓶の表ラベルから題字を消した絵、題字のあった紙の余白に
+  // 何%・何秒を大きく書く（res = { score, title, value, unit, caption, sub, note }）
+  function scoreCard(res) {
+    const b = imgOf('gameScore');
+    const card = document.createElement('div');
+    card.className = 'gate__result';
+    card.innerHTML = `<div class="gate__card">
+        ${b ? `<img class="gate__card-art" src="${b.src}" srcset="${b.srcset}" sizes="(min-aspect-ratio: 5/4) 60vw, 92vw" width="${b.width}" height="${b.height}" alt="" draggable="false">` : ''}
+        <div class="gate__res">
+          <p class="gate__res-title" data-t></p>
+          <p class="gate__res-main"><b data-v></b><span data-u></span></p>
+          <p class="gate__res-cap" data-c></p>
+          <p class="gate__res-sub" data-s></p>
+          <p class="gate__res-pts">スコア<b data-p></b>点</p>
+        </div>
+      </div>`;
+    const set = (k, v) => { card.querySelector(`[data-${k}]`).textContent = v == null ? '' : v; };
+    set('t', res.title); set('v', res.value); set('u', res.unit); set('c', res.caption); set('s', res.sub); set('p', res.score);
+    return card;
+  }
+
   function win(res) {
     els.main.hidden = true;
     if (res && res.score != null) {
-      const s = document.createElement('span'), n = document.createElement('span');
-      s.className = 'gate__score';
-      s.innerHTML = '<span>スコア</span><b></b><span>点</span>';
-      s.querySelector('b').textContent = res.score;
-      n.className = 'gate__note';
-      n.textContent = res.note || '';
-      els.status.replaceChildren(s, n);
-      els.status.classList.add('has-score');
+      if (res.value != null) {
+        els.stage.appendChild(scoreCard(res));
+        setStatus(res.note || '');
+      } else {
+        const s = document.createElement('span'), n = document.createElement('span');
+        s.className = 'gate__score';
+        s.innerHTML = '<span>スコア</span><b></b><span>点</span>';
+        s.querySelector('b').textContent = res.score;
+        n.className = 'gate__note';
+        n.textContent = res.note || '';
+        els.status.replaceChildren(s, n);
+        els.status.classList.add('has-score');
+      }
       els.enter.hidden = false;
       els.retry.hidden = false;
       els.retry.classList.remove('is-primary');

@@ -103,3 +103,29 @@ html.gate-locked body > :not(.gate) { visibility: hidden; }
 .gate__score { display: inline-flex; align-items: baseline; gap: 6px; font-size: 15px; letter-spacing: .08em; }
 .gate__score b { font-size: 2.6em; line-height: 1; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
 .gate__note { font-size: 13px; font-weight: 400; }
+
+/* スコア画面（樽・升）：舞台の上に結果の札。地は瓶の表ラベルから題字を消した絵（game-score-*.webp）。
+   題字のあった右の紙の余白（横 69〜97%）に、何%・何秒を大きく書く */
+.gate__result {
+  position: absolute; inset: 0; z-index: 5; display: grid; place-items: center;
+  background: rgb(252 249 241 / .9);
+  animation: gate-result-in .5s ease-out both;
+}
+.gate__card { position: relative; width: 100%; aspect-ratio: 1200 / 1048; container-type: inline-size; }
+.gate__card-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; -webkit-user-drag: none; }
+.gate__res {
+  position: absolute; left: 68%; right: 2.5%; top: 17%; bottom: 22%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  color: var(--ink);
+}
+.gate__res p { margin: 0; }
+.gate__res-title { font-size: 3.4cqw; font-weight: 700; letter-spacing: .3em; padding-left: .3em; color: var(--muted); }
+.gate__res-main { margin-top: 2.5cqw !important; display: flex; align-items: baseline; justify-content: center; line-height: 1; white-space: nowrap; }
+.gate__res-main b { font-size: 10.5cqw; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.gate__res-main span { font-size: 4.6cqw; font-weight: 700; margin-left: .1em; }
+.gate__res-cap { margin-top: 1.4cqw !important; font-size: 2.9cqw; letter-spacing: .06em; }
+.gate__res-sub { margin-top: 4.5cqw !important; padding-top: 2.4cqw; border-top: 1px solid var(--gold); font-size: 2.6cqw; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+.gate__res-pts { margin-top: 1.6cqw !important; font-size: 2.6cqw; letter-spacing: .08em; white-space: nowrap; }
+.gate__res-pts b { font-size: 1.9em; margin: 0 .15em; font-variant-numeric: tabular-nums; color: var(--gold); }
+@keyframes gate-result-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .gate__result { animation: none; } }

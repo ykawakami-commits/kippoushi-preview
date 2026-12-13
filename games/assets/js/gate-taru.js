@@ -15,7 +15,7 @@
 
   K.gateGames.taru = ctx => {
     let root, barrel, halves, swing, bar;
-    let p = 0, started = false, t0 = 0, lastHit = 0, done = false, frozen = false;
+    let hits = 0, p = 0, started = false, t0 = 0, lastHit = 0, done = false, frozen = false;
 
     function drawLid() {
       const a = TILT * p / 100;
@@ -26,6 +26,7 @@
       const now = performance.now();
       if (done) return;
       if (!started) { started = true; t0 = now; }
+      hits++;
       p = Math.min(100, p + GAIN);
       lastHit = now;
       // 木槌を上から落とす（餅つきの杵のように）
@@ -45,7 +46,7 @@
         done = true;
         root.classList.add('is-split');
         const sec = (now - t0) / 1000;
-        ctx.later(() => ctx.win({ score: score(sec), note: `${sec.toFixed(1)}秒で割れました。` }), 700);
+        ctx.later(() => ctx.win({ score: score(sec), title: '樽割り', value: sec.toFixed(1), unit: '秒', caption: 'で割れました', sub: `たたいた回数 ${hits}回`, note: `${hits}回たたいて、${sec.toFixed(1)}秒で割れました。` }), 700);
       }
     }
     function tick(dt, now) {
