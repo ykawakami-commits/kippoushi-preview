@@ -162,7 +162,9 @@
       later(() => {
         if (testState === 'fail') ctx.lose();
         else if (testState === 'clear') ctx.win();
-        else if (testState === 'score') ctx.win(name === 'masu'
+        else if (testState === 'score') ctx.win(name === 'kemari'
+          ? { score: 94, title: '蹴鞠', value: '1.2', unit: '秒', caption: 'で見抜きました', sub: '入れ替え 6回', note: '画面確認用です。' }
+          : name === 'masu'
           ? { score: 92, title: 'なみなみ', value: 98, unit: '%', caption: 'まで注げました', sub: '注いだ時間 3.4秒', note: '画面確認用です。' }
           : { score: 88, title: '樽割り', value: '3.5', unit: '秒', caption: 'で割れました', sub: 'たたいた回数 26回', note: '画面確認用です。' });
         else if (cur && cur.demo) cur.demo();

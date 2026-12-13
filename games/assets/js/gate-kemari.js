@@ -47,7 +47,7 @@
   })();
 
   K.gateGames.kemari = ctx => {
-    let play, cups = [], ballSlot = 0, picking = false;
+    let play, cups = [], ballSlot = 0, picking = false, moves = 0, t0 = 0;
     const at = slot => cups.find(c => c.pos === slot);
 
     // 2つを入れ替える。一方は奥を、もう一方は手前を通る。
@@ -99,6 +99,7 @@
       play.classList.remove('is-moving');
       ctx.status('どれでしょう。');
       picking = true;
+      t0 = performance.now();
     }
 
     function pick(slot) {
@@ -107,7 +108,13 @@
       cups.forEach(c => { c.disabled = true; });
       at(slot).classList.add('is-up');
       ctx.later(() => cups.forEach(c => c.classList.add('is-up')), 600);
-      ctx.later(() => (slot === ballSlot ? ctx.win() : ctx.lose()), 1400);
+      // 当たりは樽・升と同じ札で：選ぶまでの秒数と入れ替えの回数（2026-12-14 依頼）
+      const sec = Math.max(0.1, (performance.now() - t0) / 1000);
+      const score = Math.max(60, Math.min(100, Math.round(100 - sec * 6)));
+      ctx.later(() => (slot === ballSlot ? ctx.win({
+        score, title: '蹴鞠', value: sec.toFixed(1), unit: '秒', caption: 'で見抜きました',
+        sub: `入れ替え ${moves}回`, note: `${moves}回の入れ替えを、${sec.toFixed(1)}秒で見抜きました。`
+      }) : ctx.lose()), 1400);
     }
 
     return {
@@ -136,7 +143,7 @@
         ctx.status('見ていてください。');
         ctx.later(() => at(ballSlot).classList.remove('is-up'), 1700); // 最初に球を長めに見せる
         ctx.later(() => { ctx.status('入れ替えます。'); play.classList.add('is-moving'); }, 2300);
-        ctx.later(() => shuffle(0, 5 + ctx.rand(2), ''), 2700);
+        ctx.later(() => { moves = 5 + ctx.rand(2); shuffle(0, moves, ''); }, 2700);
       },
       digit(n) { pick(n - 1); },
       demo() {} // 画面確認用：入れ替えの途中で止めない
