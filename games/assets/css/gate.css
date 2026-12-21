@@ -104,33 +104,54 @@ html.gate-locked body > :not(.gate) { visibility: hidden; }
 .gate__score b { font-size: 2.6em; line-height: 1; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
 .gate__note { font-size: 13px; font-weight: 400; }
 
-/* スコア画面（樽・升）：舞台の上に結果の札。地は瓶の表ラベルから題字を消した絵（game-score-*.webp）。
-   題字のあった右の紙の余白（横 69〜97%）に、何%・何秒を大きく書く */
+/* 結果画面（2026-12-22 A案「墨と金」）：ゲームの上に画面いっぱい。中身は 390×760 の縦長の札を基準に cqw で置く
+   （1cqw = 3.9px 相当）。ドット絵は gameCharas から毎回1人 */
 .gate__result {
-  position: absolute; inset: 0; z-index: 5; display: grid; place-items: center;
-  background: rgb(252 249 241 / .9);
-  animation: gate-result-in .5s ease-out both;
+  --sumi: #151413; --kin: #c9a35c; --kami: #f3ecdc;
+  position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; cursor: pointer;
+  background: radial-gradient(120% 70% at 50% 40%, #2b2a27 0%, var(--sumi) 70%); color: var(--kami);
+  animation: gate-result-in .45s ease-out both;
 }
-.gate__card { position: relative; width: 100%; aspect-ratio: 1200 / 1048; container-type: inline-size; }
-.gate__card-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; -webkit-user-drag: none; }
-.gate__res {
-  position: absolute; left: 68%; right: 2.5%; top: 17%; bottom: 22%;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-  color: var(--ink);
-}
-.gate__res p { margin: 0; }
-.gate__res-title { font-size: 3.4cqw; font-weight: 700; letter-spacing: .3em; padding-left: .3em; color: var(--muted); }
-.gate__res-main { margin-top: 2.5cqw !important; display: flex; align-items: baseline; justify-content: center; line-height: 1; white-space: nowrap; }
-.gate__res-main b { font-size: 10.5cqw; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-.gate__res-main span { font-size: 4.6cqw; font-weight: 700; margin-left: .1em; }
-.gate__res-cap { margin-top: 1.4cqw !important; font-size: 2.9cqw; letter-spacing: .06em; }
-.gate__res-sub { margin-top: 4.5cqw !important; padding-top: 2.4cqw; border-top: 1px solid var(--gold); font-size: 2.6cqw; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
-.gate__res-pts { margin-top: 1.6cqw !important; font-size: 2.6cqw; letter-spacing: .08em; white-space: nowrap; }
-.gate__res-pts b { font-size: 1.9em; margin: 0 .15em; font-variant-numeric: tabular-nums; color: var(--gold); }
-@keyframes gate-result-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .gate__result { animation: none; } }
-
-/* 結果の札だけを見せる（2026-12-13）。法令表示の足元も隠す */
-.gate.is-result .gate__title, .gate.is-result .gate__ask, .gate.is-result .gate__status, .gate.is-result .gate__actions, .gate.is-result .gate__foot { visibility: hidden; }
-.gate__result { cursor: pointer; }
 .gate__result:focus { outline: none; }
+.gate__result::before, .gate__result::after { content: ''; position: absolute; pointer-events: none; border: 1px solid rgb(201 163 92 / .55); inset: 14px; }
+.gate__result::after { inset: 19px; border-color: rgb(201 163 92 / .22); }
+.gate__card { position: relative; width: min(100vw, calc((100svh - 84px) * .513)); aspect-ratio: 390 / 760; container-type: inline-size; }
+.gate__card p { margin: 0; position: absolute; }
+.gate__card b { font-weight: 800; }
+.gate__res-brand, .gate__res-game, .gate__res-rank, .gate__res-main, .gate__res-pts b {
+  font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, serif; font-weight: 800;
+}
+.gate__res-brand { top: 0; left: 0; right: 0; text-align: center; font-size: 3.3cqw; letter-spacing: .5em; padding-left: .5em; color: var(--kin); }
+.gate__res-game { top: 11cqw; right: 8.5cqw; writing-mode: vertical-rl; font-size: 8.7cqw; letter-spacing: .25em; }
+.gate__res-moon {
+  position: absolute; top: 20cqw; left: 50%; width: 64cqw; aspect-ratio: 1; margin-left: -32cqw; border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #f1d08b, var(--kin) 55%, #8b6a33);
+  box-shadow: 0 0 20cqw rgb(201 163 92 / .45);
+  animation: gate-moon 1.2s ease-out both;
+}
+.gate__res-chara {
+  position: absolute; left: 50%; bottom: 100cqw; height: 74cqw; width: auto; transform: translateX(-50%);
+  image-rendering: pixelated; filter: drop-shadow(0 2.6cqw 0 rgb(0 0 0 / .35));
+  pointer-events: none; -webkit-user-drag: none; user-select: none;
+  animation: gate-chara .5s steps(5) .15s both;
+}
+.gate__res-chara.is-short { height: 48cqw; }
+.gate__res-rank { top: 102cqw; left: 0; right: 0; text-align: center; font-size: 3.9cqw; letter-spacing: .6em; padding-left: .6em; color: var(--kin); white-space: nowrap; }
+.gate__res-main { top: 108cqw; left: 0; right: 0; display: flex; justify-content: center; align-items: baseline; line-height: 1; white-space: nowrap; }
+.gate__res-main b { font-size: 26.7cqw; font-variant-numeric: tabular-nums; }
+.gate__res-main span { font-size: 8.7cqw; margin-left: .12em; }
+.gate__res-line { top: 138.5cqw; left: 0; right: 0; text-align: center; font-size: 3.6cqw; letter-spacing: .2em; padding-left: .2em; color: #cfc6b4; white-space: nowrap; }
+.gate__res-pts {
+  top: 149cqw; left: 18cqw; right: 18cqw; display: flex; justify-content: space-between; align-items: baseline;
+  border-top: 1px solid rgb(201 163 92 / .5); padding-top: 3.6cqw; font-size: 3.3cqw; letter-spacing: .15em; color: #cfc6b4;
+}
+.gate__res-pts b { font-size: 7.7cqw; color: #e2bd72; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.gate__res-tap { bottom: 2cqw; left: 0; right: 0; text-align: center; font-size: 3.1cqw; letter-spacing: .35em; padding-left: .35em; opacity: .6; animation: gate-tap 1.6s ease-in-out 1s infinite; }
+@keyframes gate-result-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gate-moon { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes gate-chara { from { opacity: 0; transform: translate(-50%, 8cqw); } to { opacity: 1; transform: translateX(-50%); } }
+@keyframes gate-tap { 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .gate__result, .gate__res-moon, .gate__res-chara, .gate__res-tap { animation: none; } }
+
+/* 結果のあいだは、下の見出し・説明・ボタン・法令表示を隠す */
+.gate.is-result .gate__title, .gate.is-result .gate__ask, .gate.is-result .gate__status, .gate.is-result .gate__actions, .gate.is-result .gate__foot { visibility: hidden; }

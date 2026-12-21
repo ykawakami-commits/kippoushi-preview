@@ -3,6 +3,7 @@
    球は蹴鞠の鞠を SVG で描く（白い鹿革と、腰に寄った細かいひだ）。写真が届いたら .gk-cup__ball の中身を差し替えてもよい。 */
 (() => {
   'use strict';
+  const kan = n => { const d = '〇一二三四五六七八九'; return n < 10 ? d[n] : (n >= 20 ? d[Math.floor(n / 10)] : '') + '十' + (n % 10 ? d[n % 10] : ''); }; // 漢数字（99まで）
   const K = (window.Kippoushi = window.Kippoushi || {});
   K.gateGames = K.gateGames || {};
 
@@ -112,8 +113,8 @@
       const sec = Math.max(0.1, (performance.now() - t0) / 1000);
       const score = Math.max(60, Math.min(100, Math.round(100 - sec * 6)));
       ctx.later(() => (slot === ballSlot ? ctx.win({
-        score, title: '蹴鞠', value: sec.toFixed(1), unit: '秒', caption: 'で見抜きました',
-        sub: `入れ替え ${moves}回`, note: `${moves}回の入れ替えを、${sec.toFixed(1)}秒で見抜きました。`
+        score, title: '蹴鞠', value: sec.toFixed(1), unit: '秒', line: `${kan(moves)}度の入れ替えを、見抜く`,
+        note: `${moves}回の入れ替えを、${sec.toFixed(1)}秒で見抜きました。`
       }) : ctx.lose()), 1400);
     }
 

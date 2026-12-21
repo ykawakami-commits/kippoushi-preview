@@ -239,7 +239,7 @@
           const pct = Math.min(100, Math.round(level * 100));
           const pts = Math.min(100, Math.round(60 + (Math.min(level, 1) - OK_FROM) * 400));
           const sec = (performance.now() - t0) / 1000;
-          ctx.later(() => ctx.win({ score: pts, title: 'なみなみ', value: pct, unit: '%', caption: 'まで注げました', sub: `注いだ時間 ${sec.toFixed(1)}秒`, note: `升の${pct}%まで、${sec.toFixed(1)}秒で注げました。` }), 500);
+          ctx.later(() => ctx.win({ score: pts, title: 'なみなみ', value: pct, unit: '%', line: `升のふちまで、${sec.toFixed(1)}秒`, note: `升の${pct}%まで、${sec.toFixed(1)}秒で注げました。` }), 500);
         } else if (level > 0.02) {
           ctx.status('まだ注げます。なみなみまで。');
         }
