@@ -118,7 +118,7 @@ html.gate-locked body > :not(.gate) { visibility: hidden; }
 .gate__card { position: relative; width: min(100vw, calc((100svh - 84px) * .513)); aspect-ratio: 390 / 760; container-type: inline-size; }
 .gate__card p { margin: 0; position: absolute; }
 .gate__card b { font-weight: 800; }
-.gate__res-brand, .gate__res-game, .gate__res-rank, .gate__res-main, .gate__res-pts b {
+.gate__res-brand, .gate__res-game, .gate__res-hello, .gate__res-main, .gate__res-pts b {
   font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, serif; font-weight: 800;
 }
 .gate__res-brand { top: 0; left: 0; right: 0; text-align: center; font-size: 3.3cqw; letter-spacing: .5em; padding-left: .5em; color: var(--kin); }
@@ -136,7 +136,7 @@ html.gate-locked body > :not(.gate) { visibility: hidden; }
   animation: gate-chara .5s steps(5) .15s both;
 }
 .gate__res-chara.is-short { height: 48cqw; }
-.gate__res-rank { top: 102cqw; left: 0; right: 0; text-align: center; font-size: 3.9cqw; letter-spacing: .6em; padding-left: .6em; color: var(--kin); white-space: nowrap; }
+.gate__res-hello { top: 102cqw; left: 0; right: 0; text-align: center; font-size: 4.6cqw; line-height: 1; letter-spacing: .35em; padding-left: .35em; color: var(--kin); white-space: nowrap; }
 .gate__res-main { top: 108cqw; left: 0; right: 0; display: flex; justify-content: center; align-items: baseline; line-height: 1; white-space: nowrap; }
 .gate__res-main b { font-size: 26.7cqw; font-variant-numeric: tabular-nums; }
 .gate__res-main span { font-size: 8.7cqw; margin-left: .12em; }

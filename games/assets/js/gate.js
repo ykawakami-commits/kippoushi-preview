@@ -177,11 +177,9 @@
   // 2026-12-13：舞台の上に結果の札を出す。地は瓶の表ラベルから題字を消した絵、題字のあった紙の余白に
   // 何%・何秒を大きく書く。2026-12-22 から画面いっぱいの結果画面（res = { score, title, value, unit, line, note }）
   // 結果画面（2026-12-22 A案「墨と金」）：画面いっぱいの墨の地に金の月、その前に5人のドット絵から1人が立つ。
-  // 下に称号・大きな数字・ひとこと・スコア。押すか少し待てば入る
-  const RANKS = [[95, '天下人'], [85, '名将'], [70, '侍大将'], [50, '足軽大将'], [0, '足軽']];
-  const rankOf = s => RANKS.find(r => s >= r[0])[1];
+  // 下に「いらっしゃいませ」・大きな数字・ひとこと・スコア。押すか少し待てば入る
   const MINCHO = 'https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap&text=' +
-    encodeURIComponent('0123456789.秒%点樽割りなみなみ蹴鞠天下人名将侍大足軽吉法師入口の遊び―');
+    encodeURIComponent('0123456789.秒%点樽割りなみなみ蹴鞠いらっしゃいませ吉法師入口の遊び');
   function loadMincho() {
     if (document.querySelector('link[data-gate-mincho]')) return;
     const l = document.createElement('link');
@@ -195,20 +193,20 @@
     card.className = 'gate__result';
     card.setAttribute('role', 'status');
     card.tabIndex = 0;
-    card.setAttribute('aria-label', `${res.title}　${rankOf(res.score)}　${res.value}${res.unit}。${res.line || ''}。スコア${res.score}点。押すと入ります`);
+    card.setAttribute('aria-label', `いらっしゃいませ。${res.title}　${res.value}${res.unit}。${res.line || ''}。スコア${res.score}点。押すと入ります`);
     card.innerHTML = `<div class="gate__card" aria-hidden="true">
         <p class="gate__res-brand">吉法師　入口の遊び</p>
         <p class="gate__res-game" data-t></p>
         <div class="gate__res-moon"></div>
         ${ch ? `<img class="gate__res-chara${ch.short ? ' is-short' : ''}" src="${ch.src}" width="${ch.width}" height="${ch.height}" alt="" draggable="false">` : ''}
-        <p class="gate__res-rank">―　<span data-r></span>　―</p>
+        <p class="gate__res-hello">いらっしゃいませ</p>
         <p class="gate__res-main"><b data-v></b><span data-u></span></p>
         <p class="gate__res-line" data-l></p>
         <p class="gate__res-pts"><span>スコア</span><b data-p></b></p>
         <p class="gate__res-tap">タップして入る</p>
       </div>`;
     const set = (k, v) => { card.querySelector(`[data-${k}]`).textContent = v == null ? '' : v; };
-    set('t', res.title); set('r', rankOf(res.score)); set('v', res.value); set('u', res.unit); set('l', res.line); set('p', res.score);
+    set('t', res.title); set('v', res.value); set('u', res.unit); set('l', res.line); set('p', res.score);
     if (!reduced()) countUp(card.querySelector('[data-v]'), String(res.value));
     return card;
   }
