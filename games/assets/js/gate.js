@@ -164,10 +164,10 @@
         if (testState === 'fail') ctx.lose();
         else if (testState === 'clear') ctx.win();
         else if (testState === 'score') ctx.win(name === 'kemari'
-          ? { score: 94, title: '蹴鞠', value: '1.2', unit: '秒', line: '六度の入れ替えを、見抜く', note: '画面確認用です。' }
+          ? { score: 94, title: '蹴鞠', value: '1.2', unit: '秒', note: '画面確認用です。' }
           : name === 'masu'
-          ? { score: 92, title: 'なみなみ', value: 98, unit: '%', line: '升のふちまで、3.4秒', note: '画面確認用です。' }
-          : { score: 88, title: '樽割り', value: '3.5', unit: '秒', line: '二十六打で、樽を割る', note: '画面確認用です。' });
+          ? { score: 92, title: 'なみなみ', value: 98, unit: '%', note: '画面確認用です。' }
+          : { score: 88, title: '樽割り', value: '3.5', unit: '秒', note: '画面確認用です。' });
         else if (cur && cur.demo) cur.demo();
       }, 400);
     }
@@ -175,11 +175,11 @@
 
   // res = { score, note } を渡すゲーム（樽・升）は、判定の文ではなく点数を出し、「入る」で進む（2026-12-01 依頼）
   // 2026-12-13：舞台の上に結果の札を出す。地は瓶の表ラベルから題字を消した絵、題字のあった紙の余白に
-  // 何%・何秒を大きく書く。2026-12-22 から画面いっぱいの結果画面（res = { score, title, value, unit, line, note }）
+  // 何%・何秒を大きく書く。2026-12-22 から画面いっぱいの結果画面（res = { score, title, value, unit, note }）
   // 結果画面（2026-12-22 A案「墨と金」）：画面いっぱいの墨の地に金の月、その前に5人のドット絵から1人が立つ。
-  // 下に「いらっしゃいませ」・大きな数字・ひとこと・スコア。押すか少し待てば入る
+  // 下に「いらっしゃいませ」・大きな数字・スコア。押すか少し待てば入る
   const MINCHO = 'https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap&text=' +
-    encodeURIComponent('0123456789.秒%点樽割りなみなみ蹴鞠いらっしゃいませ吉法師入口の遊び');
+    encodeURIComponent('0123456789.秒%点樽割りなみなみ蹴鞠いらっしゃいませ吉法師');
   function loadMincho() {
     if (document.querySelector('link[data-gate-mincho]')) return;
     const l = document.createElement('link');
@@ -193,20 +193,19 @@
     card.className = 'gate__result';
     card.setAttribute('role', 'status');
     card.tabIndex = 0;
-    card.setAttribute('aria-label', `いらっしゃいませ。${res.title}　${res.value}${res.unit}。${res.line || ''}。スコア${res.score}点。押すと入ります`);
+    card.setAttribute('aria-label', `いらっしゃいませ。${res.title}　${res.value}${res.unit}。スコア${res.score}点。押すと入ります`);
     card.innerHTML = `<div class="gate__card" aria-hidden="true">
-        <p class="gate__res-brand">吉法師　入口の遊び</p>
+        <p class="gate__res-brand">吉法師</p>
         <p class="gate__res-game" data-t></p>
         <div class="gate__res-moon"></div>
         ${ch ? `<img class="gate__res-chara${ch.short ? ' is-short' : ''}" src="${ch.src}" width="${ch.width}" height="${ch.height}" alt="" draggable="false">` : ''}
         <p class="gate__res-hello">いらっしゃいませ</p>
         <p class="gate__res-main"><b data-v></b><span data-u></span></p>
-        <p class="gate__res-line" data-l></p>
         <p class="gate__res-pts"><span>スコア</span><b data-p></b></p>
         <p class="gate__res-tap">タップして入る</p>
       </div>`;
     const set = (k, v) => { card.querySelector(`[data-${k}]`).textContent = v == null ? '' : v; };
-    set('t', res.title); set('v', res.value); set('u', res.unit); set('l', res.line); set('p', res.score);
+    set('t', res.title); set('v', res.value); set('u', res.unit); set('p', res.score);
     if (!reduced()) countUp(card.querySelector('[data-v]'), String(res.value));
     return card;
   }

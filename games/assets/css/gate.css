@@ -140,9 +140,8 @@ html.gate-locked body > :not(.gate) { visibility: hidden; }
 .gate__res-main { top: 108cqw; left: 0; right: 0; display: flex; justify-content: center; align-items: baseline; line-height: 1; white-space: nowrap; }
 .gate__res-main b { font-size: 26.7cqw; font-variant-numeric: tabular-nums; }
 .gate__res-main span { font-size: 8.7cqw; margin-left: .12em; }
-.gate__res-line { top: 138.5cqw; left: 0; right: 0; text-align: center; font-size: 3.6cqw; letter-spacing: .2em; padding-left: .2em; color: #cfc6b4; white-space: nowrap; }
 .gate__res-pts {
-  top: 149cqw; left: 18cqw; right: 18cqw; display: flex; justify-content: space-between; align-items: baseline;
+  top: 143cqw; left: 18cqw; right: 18cqw; display: flex; justify-content: space-between; align-items: baseline;
   border-top: 1px solid rgb(201 163 92 / .5); padding-top: 3.6cqw; font-size: 3.3cqw; letter-spacing: .15em; color: #cfc6b4;
 }
 .gate__res-pts b { font-size: 7.7cqw; color: #e2bd72; letter-spacing: 0; font-variant-numeric: tabular-nums; }
