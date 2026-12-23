@@ -5,7 +5,7 @@ html.gate-locked { overflow: hidden; background: #fcf9f1; }
 html.gate-locked body > :not(.gate) { visibility: hidden; }
 
 .gate {
-  --paper: #fcf9f1; --ink: #262524; --gold: #b98f45; --muted: #6b6963; --line: #d8d3c5; --floor: #e4dfd1;
+  --paper: #fcf9f1; --ink: #262524; --gold: #b98f45; --muted: #6b6963; --line: #d8d3c5;
   --gate-font: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;
   position: fixed; inset: 0; z-index: 2000; height: 100svh;
   box-sizing: border-box; overflow: hidden; outline: none;
@@ -24,20 +24,9 @@ html.gate-locked body > :not(.gate) { visibility: hidden; }
 .gate__title span { display: block; }
 .gate__ask { grid-area: ask; margin: 8px 0 0; text-wrap: pretty; word-break: auto-phrase; font-size: 13px; line-height: 1.7; letter-spacing: .02em; }
 
-/* 舞台：奥に花見の絵を屏風のように立て、手前の床に実物の写真を置く */
+/* 舞台：背景の絵は置かず、遊びに要る物だけを紙の地に置く */
 .gate__stagewrap { grid-area: stage; min-height: 0; margin: 8px 0; container-type: size; display: grid; place-items: center; }
-/* 縦長の画面では舞台を縦に伸ばし、上に延びた分は絵を見せる。物を置く床（下の正方形）の位置は変えない */
-.gate__stage { position: relative; width: min(100cqw, 100cqh); height: min(100cqh, 140cqw); container-type: inline-size; touch-action: none; overflow: hidden; }
-/* 床：奥（絵の霞）は明るく、手前ほど少し沈んだ和紙の色 */
-.gate__set { position: absolute; inset: 0; background: linear-gradient(to bottom, #f5f4ea calc(100% - 38cqw), var(--floor) 100%); }
-.gate__backdrop {
-  position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - 38cqw); display: block;
-  object-fit: cover; object-position: 45% 15%;
-  /* 下の端は線で切らず、霞のように床へ溶かす */
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-  pointer-events: none; -webkit-user-drag: none;
-}
+.gate__stage { position: relative; width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); container-type: inline-size; touch-action: none; }
 .gate__play { position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 1; }
 .gate__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* 床に置いた物の足元の薄い影 */

@@ -8,11 +8,6 @@
     gameOchokoBrush: { src: `${dir}game-ochoko-brush.webp`, width: 480, height: 469, alt: '筆文字「吉法師」のおちょこ。' },
     gameOchokoLogo: { src: `${dir}game-ochoko-logo.webp`, width: 480, height: 471, alt: '丸い印のおちょこ。' },
     // ゲームの舞台の奥に立てる絵（花見の絵の右上、空と桜の枝だけ）
-    gameBackdrop: {
-      src: `${dir}game-sakura-768.webp`,
-      srcset: `${dir}game-sakura-400.webp 400w, ${dir}game-sakura-768.webp 768w`,
-      width: 768, height: 640, alt: ''
-    },
     gameCharas: [
       { src: `${dir}game-chara-1.webp`, width: 321, height: 600, alt: '' },
       { src: `${dir}game-chara-2.webp`, width: 333, height: 600, alt: '' },

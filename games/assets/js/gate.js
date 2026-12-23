@@ -65,14 +65,6 @@
     });
   }
 
-  // 舞台の奥に立てる絵（花見の絵の空と桜）
-  function backdrop() {
-    const b = imgOf('gameBackdrop');
-    if (!b) return '';
-    const set = b.srcset ? ` srcset="${b.srcset}" sizes="(min-aspect-ratio: 5/4) 60vw, 92vw"` : '';
-    return `<img class="gate__backdrop" src="${b.src}"${set} width="${b.width}" height="${b.height}" alt="" draggable="false" decoding="async">`;
-  }
-
   // ---- 画面 ----
   function build() {
     gate = document.createElement('div');
@@ -85,7 +77,6 @@
       <h1 class="gate__title" id="gate-title"><span>あなたが</span><span>ロボットでないことを</span><span>判定します。</span></h1>
       <p class="gate__ask" data-ask></p>
       <div class="gate__stagewrap"><div class="gate__stage" data-stage>
-        <div class="gate__set" aria-hidden="true">${backdrop()}</div>
         <div class="gate__play" data-play></div>
       </div></div>
       <p class="gate__status" aria-live="polite" data-status></p>
