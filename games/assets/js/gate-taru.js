@@ -11,11 +11,10 @@
   const REST = 'translate(10%,-42%) rotate(-12deg)';     // 木槌を振り上げた位置（gate-taru.css と同じ値）
 
   // 点数：速く割るほど高い。最短（25打を毎秒10打）でおよそ2.5秒→100点、制限の10秒→10点
-  const score = sec => Math.max(10, Math.min(100, Math.round(100 - (sec - 2.5) * 12)));
 
   K.gateGames.taru = ctx => {
     let root, barrel, halves, swing, bar;
-    let hits = 0, p = 0, started = false, t0 = 0, lastHit = 0, done = false, frozen = false;
+    let p = 0, started = false, t0 = 0, lastHit = 0, done = false, frozen = false;
 
     function drawLid() {
       const a = TILT * p / 100;
@@ -26,7 +25,6 @@
       const now = performance.now();
       if (done) return;
       if (!started) { started = true; t0 = now; }
-      hits++;
       p = Math.min(100, p + GAIN);
       lastHit = now;
       // 木槌を上から落とす（餅つきの杵のように）
@@ -46,7 +44,7 @@
         done = true;
         root.classList.add('is-split');
         const sec = (now - t0) / 1000;
-        ctx.later(() => ctx.win({ score: score(sec), title: '樽割り', value: sec.toFixed(1), unit: '秒', note: `${hits}回たたいて、${sec.toFixed(1)}秒で割れました。` }), 700);
+        ctx.later(() => ctx.win({ title: '樽割り', value: sec.toFixed(1), unit: '秒' }), 700);
       }
     }
     function tick(dt, now) {

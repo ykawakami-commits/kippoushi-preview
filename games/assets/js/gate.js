@@ -140,7 +140,6 @@
     els.retry.classList.add('is-primary');
     els.enter.hidden = true;
     els.skip.hidden = true;
-    els.status.classList.remove('has-score');
     setStatus('');
     cur = REG[name](ctx);
     els.ask.textContent = cur.ask;
@@ -155,22 +154,19 @@
         if (testState === 'fail') ctx.lose();
         else if (testState === 'clear') ctx.win();
         else if (testState === 'score') ctx.win(name === 'kemari'
-          ? { score: 94, title: '鞠さがし', value: '1.2', unit: '秒', note: '画面確認用です。' }
+          ? { title: '鞠さがし', value: '1.2', unit: '秒' }
           : name === 'masu'
-          ? { score: 92, title: 'なみなみ', value: 98, unit: '%', note: '画面確認用です。' }
-          : { score: 88, title: '樽割り', value: '3.5', unit: '秒', note: '画面確認用です。' });
+          ? { title: 'なみなみ', value: 98, unit: '%' }
+          : { title: '樽割り', value: '3.5', unit: '秒' });
         else if (cur && cur.demo) cur.demo();
       }, 400);
     }
   }
 
-  // res = { score, note } を渡すゲーム（樽・升）は、判定の文ではなく点数を出し、「入る」で進む（2026-12-01 依頼）
-  // 2026-12-13：舞台の上に結果の札を出す。地は瓶の表ラベルから題字を消した絵、題字のあった紙の余白に
-  // 何%・何秒を大きく書く。2026-12-22 から画面いっぱいの結果画面（res = { score, title, value, unit, note }）
-  // 結果画面（2026-12-22 A案「墨と金」）：画面いっぱいの墨の地に金の月、その前に5人のドット絵から1人が立つ。
-  // 下に「いらっしゃいませ」・大きな数字・スコア。押すか少し待てば入る
+  // 結果画面（res = { title, value, unit }。2026-12-22 A案「墨と金」）：画面いっぱいの墨の地に金の月、その前に5人のドット絵から1人が立つ。
+  // 下に「いらっしゃいませ」・大きな数字。点数は出さない（2026-12-23 依頼）。押すか少し待てば入る
   const MINCHO = 'https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap&text=' +
-    encodeURIComponent('0123456789.秒%点樽割りなみなみ鞠さがしいらっしゃいませ吉法師');
+    encodeURIComponent('0123456789.秒%樽割りなみなみ鞠さがしいらっしゃいませ吉法師');
   function loadMincho() {
     if (document.querySelector('link[data-gate-mincho]')) return;
     const l = document.createElement('link');
@@ -184,7 +180,7 @@
     card.className = 'gate__result';
     card.setAttribute('role', 'status');
     card.tabIndex = 0;
-    card.setAttribute('aria-label', `いらっしゃいませ。${res.title}　${res.value}${res.unit}。スコア${res.score}点。押すと入ります`);
+    card.setAttribute('aria-label', `いらっしゃいませ。${res.title}　${res.value}${res.unit}。押すと入ります`);
     card.innerHTML = `<div class="gate__card" aria-hidden="true">
         <p class="gate__res-brand">吉法師</p>
         <p class="gate__res-game" data-t></p>
@@ -192,11 +188,13 @@
         ${ch ? `<img class="gate__res-chara${ch.short ? ' is-short' : ''}" src="${ch.src}" width="${ch.width}" height="${ch.height}" alt="" draggable="false">` : ''}
         <p class="gate__res-hello">いらっしゃいませ</p>
         <p class="gate__res-main"><b data-v></b><span data-u></span></p>
-        <p class="gate__res-pts"><span>スコア</span><b data-p></b></p>
         <p class="gate__res-tap">タップして入る</p>
       </div>`;
     const set = (k, v) => { card.querySelector(`[data-${k}]`).textContent = v == null ? '' : v; };
-    set('t', res.title); set('v', res.value); set('u', res.unit); set('p', res.score);
+    // 桁が多い数字（12.3 や 100）は、はみ出さないよう小さくする（小数点は半分の幅で数える）
+    const w = String(res.value).replace('.', '').length + (String(res.value).includes('.') ? .5 : 0);
+    card.style.setProperty('--fit', Math.min(1, 2.5 / w).toFixed(3));
+    set('t', res.title); set('v', res.value); set('u', res.unit);
     if (!reduced()) countUp(card.querySelector('[data-v]'), String(res.value));
     return card;
   }
@@ -216,32 +214,16 @@
 
   function win(res) {
     els.main.hidden = true;
-    if (res && res.score != null) {
-      if (res.value != null) {
-        // 結果は札だけで伝える。見出し・説明・ボタンも隠し、札をタップするか少し待てば入る（2026-12-13 依頼）
-        const card = scoreCard(res);
-        gate.appendChild(card);
-        setStatus('');
-        gate.classList.add('is-result');
-        card.addEventListener('click', dismiss);
-        card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dismiss(); } });
-        card.focus({ preventScroll: true });
-        if (!testState) later(dismiss, 4000);
-        return;
-      } else {
-        const s = document.createElement('span'), n = document.createElement('span');
-        s.className = 'gate__score';
-        s.innerHTML = '<span>スコア</span><b></b><span>点</span>';
-        s.querySelector('b').textContent = res.score;
-        n.className = 'gate__note';
-        n.textContent = res.note || '';
-        els.status.replaceChildren(s, n);
-        els.status.classList.add('has-score');
-      }
-      els.enter.hidden = false;
-      els.retry.hidden = false;
-      els.retry.classList.remove('is-primary');
-      els.enter.focus({ preventScroll: true });
+    if (res && res.value != null) {
+      // 結果は札だけで伝える。見出し・説明・ボタンも隠し、札をタップするか少し待てば入る（2026-12-13 依頼）
+      const card = scoreCard(res);
+      gate.appendChild(card);
+      setStatus('');
+      gate.classList.add('is-result');
+      card.addEventListener('click', dismiss);
+      card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dismiss(); } });
+      card.focus({ preventScroll: true });
+      if (!testState) later(dismiss, 4000);
       return;
     }
     setStatus(TEXT.clear);

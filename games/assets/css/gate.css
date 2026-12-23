@@ -88,13 +88,9 @@ html.gate-locked body > :not(.gate) { visibility: hidden; }
 }
 
 /* 点数（樽・升）：大きな数字と、ひとこと */
-.gate__status.has-score { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; row-gap: 2px; }
-.gate__score { display: inline-flex; align-items: baseline; gap: 6px; font-size: 15px; letter-spacing: .08em; }
-.gate__score b { font-size: 2.6em; line-height: 1; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
-.gate__note { font-size: 13px; font-weight: 400; }
 
-/* 結果画面（2026-12-22 A案「墨と金」）：ゲームの上に画面いっぱい。中身は 390×760 の縦長の札を基準に cqw で置く
-   （1cqw = 3.9px 相当）。ドット絵は gameCharas から毎回1人 */
+/* 結果画面（2026-12-22 A案「墨と金」）：ゲームの上に画面いっぱい。中身は縦長の画面では 390×760、横長では 16:9 の札を基準に
+   cqw で置く。ドット絵は gameCharas から毎回1人 */
 .gate__result {
   --sumi: #151413; --kin: #c9a35c; --kami: #f3ecdc;
   position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; cursor: pointer;
@@ -105,39 +101,49 @@ html.gate-locked body > :not(.gate) { visibility: hidden; }
 .gate__result::before, .gate__result::after { content: ''; position: absolute; pointer-events: none; border: 1px solid rgb(201 163 92 / .55); inset: 14px; }
 .gate__result::after { inset: 19px; border-color: rgb(201 163 92 / .22); }
 .gate__card { position: relative; width: min(100vw, calc((100svh - 84px) * .513)); aspect-ratio: 390 / 760; container-type: inline-size; }
-.gate__card p { margin: 0; position: absolute; }
+.gate__card p { margin: 0; position: absolute; line-height: 1; white-space: nowrap; }
 .gate__card b { font-weight: 800; }
-.gate__res-brand, .gate__res-game, .gate__res-hello, .gate__res-main, .gate__res-pts b {
+.gate__res-brand, .gate__res-game, .gate__res-hello, .gate__res-main {
   font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, serif; font-weight: 800;
 }
-.gate__res-brand { top: 0; left: 0; right: 0; text-align: center; font-size: 3.3cqw; letter-spacing: .5em; padding-left: .5em; color: var(--kin); }
-.gate__res-game { top: 11cqw; right: 8.5cqw; writing-mode: vertical-rl; font-size: 8.7cqw; letter-spacing: .25em; }
+/* 縦長：月と人物を真ん中に大きく、その下に言葉と数字 */
+.gate__res-brand { top: 1cqw; left: 0; right: 0; text-align: center; font-size: 3.6cqw; letter-spacing: .5em; text-indent: .5em; color: var(--kin); }
+.gate__res-game { top: 13cqw; right: 8cqw; writing-mode: vertical-rl; font-size: 7.6cqw; letter-spacing: .2em; }
 .gate__res-moon {
-  position: absolute; top: 20cqw; left: 50%; width: 64cqw; aspect-ratio: 1; margin-left: -32cqw; border-radius: 50%;
+  position: absolute; top: 28cqw; left: 50%; width: 72cqw; aspect-ratio: 1; translate: -50% 0; border-radius: 50%;
   background: radial-gradient(circle at 38% 35%, #f1d08b, var(--kin) 55%, #8b6a33);
   box-shadow: 0 0 20cqw rgb(201 163 92 / .45);
   animation: gate-moon 1.2s ease-out both;
 }
 .gate__res-chara {
-  position: absolute; left: 50%; bottom: 100cqw; height: 74cqw; width: auto; transform: translateX(-50%);
+  position: absolute; left: 50%; bottom: 78cqw; height: 86cqw; width: auto; transform: translateX(-50%);
   image-rendering: pixelated; filter: drop-shadow(0 2.6cqw 0 rgb(0 0 0 / .35));
   pointer-events: none; -webkit-user-drag: none; user-select: none;
   animation: gate-chara .5s steps(5) .15s both;
 }
-.gate__res-chara.is-short { height: 48cqw; }
-.gate__res-hello { top: 102cqw; left: 0; right: 0; text-align: center; font-size: 4.6cqw; line-height: 1; letter-spacing: .35em; padding-left: .35em; color: var(--kin); white-space: nowrap; }
-.gate__res-main { top: 108cqw; left: 0; right: 0; display: flex; justify-content: center; align-items: baseline; line-height: 1; white-space: nowrap; }
-.gate__res-main b { font-size: 26.7cqw; font-variant-numeric: tabular-nums; }
-.gate__res-main span { font-size: 8.7cqw; margin-left: .12em; }
-.gate__res-pts {
-  top: 143cqw; left: 18cqw; right: 18cqw; display: flex; justify-content: space-between; align-items: baseline;
-  border-top: 1px solid rgb(201 163 92 / .5); padding-top: 3.6cqw; font-size: 3.3cqw; letter-spacing: .15em; color: #cfc6b4;
+.gate__res-chara.is-short { height: 56cqw; }
+.gate__res-hello { top: 127cqw; left: 0; right: 0; text-align: center; font-size: 5.6cqw; letter-spacing: .35em; text-indent: .35em; color: var(--kin); }
+.gate__res-main { top: 138cqw; left: 0; right: 0; display: flex; justify-content: center; align-items: baseline; }
+.gate__res-main b { font-size: calc(34cqw * var(--fit, 1)); font-variant-numeric: tabular-nums; }
+.gate__res-main span { font-size: 10cqw; margin-left: .12em; }
+.gate__res-tap { bottom: 2cqw; left: 0; right: 0; text-align: center; font-size: 3.1cqw; letter-spacing: .35em; text-indent: .35em; opacity: .6; animation: gate-tap 1.6s ease-in-out 1s infinite; }
+/* 横長：人物を真ん中に立て、左に縦書きの言葉、右に数字 */
+@media (min-aspect-ratio: 1/1) {
+  .gate__card { width: min(calc(100vw - 72px), calc((100svh - 72px) * 1.778)); aspect-ratio: 16 / 9; }
+  .gate__res-brand { top: 1cqw; font-size: 1.4cqw; }
+  .gate__res-moon { top: 7cqw; width: 38cqw; box-shadow: 0 0 10cqw rgb(201 163 92 / .45); }
+  .gate__res-chara { bottom: 5.5cqw; height: 44cqw; filter: drop-shadow(0 1.2cqw 0 rgb(0 0 0 / .35)); }
+  .gate__res-chara.is-short { height: 29cqw; }
+  .gate__res-hello { top: 26cqw; left: 11cqw; right: auto; translate: 0 -50%; writing-mode: vertical-rl; font-size: 3.6cqw; letter-spacing: .3em; text-indent: 0; }
+  .gate__res-game { top: 17cqw; left: 72cqw; right: 0; writing-mode: horizontal-tb; text-align: center; font-size: 2.8cqw; letter-spacing: .3em; text-indent: .3em; }
+  .gate__res-main { top: 23cqw; left: 72cqw; }
+  .gate__res-main b { font-size: calc(13cqw * var(--fit, 1)); }
+  .gate__res-main span { font-size: 3.8cqw; }
+  .gate__res-tap { bottom: 0; font-size: max(1.2cqw, 10px); }
 }
-.gate__res-pts b { font-size: 7.7cqw; color: #e2bd72; letter-spacing: 0; font-variant-numeric: tabular-nums; }
-.gate__res-tap { bottom: 2cqw; left: 0; right: 0; text-align: center; font-size: 3.1cqw; letter-spacing: .35em; padding-left: .35em; opacity: .6; animation: gate-tap 1.6s ease-in-out 1s infinite; }
 @keyframes gate-result-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes gate-moon { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
-@keyframes gate-chara { from { opacity: 0; transform: translate(-50%, 8cqw); } to { opacity: 1; transform: translateX(-50%); } }
+@keyframes gate-chara { from { opacity: 0; transform: translate(-50%, 8%); } to { opacity: 1; transform: translateX(-50%); } }
 @keyframes gate-tap { 50% { opacity: .2; } }
 @media (prefers-reduced-motion: reduce) { .gate__result, .gate__res-moon, .gate__res-chara, .gate__res-tap { animation: none; } }
 

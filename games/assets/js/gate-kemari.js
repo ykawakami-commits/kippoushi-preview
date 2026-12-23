@@ -108,12 +108,10 @@
       cups.forEach(c => { c.disabled = true; });
       at(slot).classList.add('is-up');
       ctx.later(() => cups.forEach(c => c.classList.add('is-up')), 600);
-      // 当たりは樽・升と同じ札で：選ぶまでの秒数と入れ替えの回数（2026-12-14 依頼）
+      // 当たりは樽・升と同じ札で：選ぶまでの秒数（2026-12-14 依頼）
       const sec = Math.max(0.1, (performance.now() - t0) / 1000);
-      const score = Math.max(60, Math.min(100, Math.round(100 - sec * 6)));
       ctx.later(() => (slot === ballSlot ? ctx.win({
-        score, title: '鞠さがし', value: sec.toFixed(1), unit: '秒',
-        note: `${moves}回の入れ替えを、${sec.toFixed(1)}秒で見抜きました。`
+        title: '鞠さがし', value: sec.toFixed(1), unit: '秒'
       }) : ctx.lose()), 1400);
     }
 
