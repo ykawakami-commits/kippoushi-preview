@@ -164,7 +164,7 @@
         if (testState === 'fail') ctx.lose();
         else if (testState === 'clear') ctx.win();
         else if (testState === 'score') ctx.win(name === 'kemari'
-          ? { score: 94, title: '蹴鞠', value: '1.2', unit: '秒', note: '画面確認用です。' }
+          ? { score: 94, title: '鞠さがし', value: '1.2', unit: '秒', note: '画面確認用です。' }
           : name === 'masu'
           ? { score: 92, title: 'なみなみ', value: 98, unit: '%', note: '画面確認用です。' }
           : { score: 88, title: '樽割り', value: '3.5', unit: '秒', note: '画面確認用です。' });
@@ -179,7 +179,7 @@
   // 結果画面（2026-12-22 A案「墨と金」）：画面いっぱいの墨の地に金の月、その前に5人のドット絵から1人が立つ。
   // 下に「いらっしゃいませ」・大きな数字・スコア。押すか少し待てば入る
   const MINCHO = 'https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap&text=' +
-    encodeURIComponent('0123456789.秒%点樽割りなみなみ蹴鞠いらっしゃいませ吉法師');
+    encodeURIComponent('0123456789.秒%点樽割りなみなみ鞠さがしいらっしゃいませ吉法師');
   function loadMincho() {
     if (document.querySelector('link[data-gate-mincho]')) return;
     const l = document.createElement('link');

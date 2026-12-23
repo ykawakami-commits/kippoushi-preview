@@ -112,7 +112,7 @@
       const sec = Math.max(0.1, (performance.now() - t0) / 1000);
       const score = Math.max(60, Math.min(100, Math.round(100 - sec * 6)));
       ctx.later(() => (slot === ballSlot ? ctx.win({
-        score, title: '蹴鞠', value: sec.toFixed(1), unit: '秒',
+        score, title: '鞠さがし', value: sec.toFixed(1), unit: '秒',
         note: `${moves}回の入れ替えを、${sec.toFixed(1)}秒で見抜きました。`
       }) : ctx.lose()), 1400);
     }
