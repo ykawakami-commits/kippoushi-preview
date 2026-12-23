@@ -106,26 +106,26 @@ html.gate-locked body > :not(.gate) { visibility: hidden; }
 .gate__res-brand, .gate__res-game, .gate__res-hello, .gate__res-main {
   font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, serif; font-weight: 800;
 }
-/* 縦長：月と人物を真ん中に大きく、その下に言葉と数字 */
+/* 縦長：月と人物の下に「いらっしゃいませ」を大きく、続けて数字（2026-12-23 依頼） */
 .gate__res-brand { top: 1cqw; left: 0; right: 0; text-align: center; font-size: 3.6cqw; letter-spacing: .5em; text-indent: .5em; color: var(--kin); }
-.gate__res-game { top: 13cqw; right: 8cqw; writing-mode: vertical-rl; font-size: 7.6cqw; letter-spacing: .2em; }
+.gate__res-game { top: 13cqw; right: 7cqw; writing-mode: vertical-rl; font-size: 7.6cqw; letter-spacing: .2em; }
 .gate__res-moon {
-  position: absolute; top: 28cqw; left: 50%; width: 72cqw; aspect-ratio: 1; translate: -50% 0; border-radius: 50%;
+  position: absolute; top: 27cqw; left: 50%; width: 64cqw; aspect-ratio: 1; translate: -50% 0; border-radius: 50%;
   background: radial-gradient(circle at 38% 35%, #f1d08b, var(--kin) 55%, #8b6a33);
   box-shadow: 0 0 20cqw rgb(201 163 92 / .45);
   animation: gate-moon 1.2s ease-out both;
 }
 .gate__res-chara {
-  position: absolute; left: 50%; bottom: 78cqw; height: 86cqw; width: auto; transform: translateX(-50%);
+  position: absolute; left: 50%; bottom: 93cqw; height: 74cqw; width: auto; transform: translateX(-50%);
   image-rendering: pixelated; filter: drop-shadow(0 2.6cqw 0 rgb(0 0 0 / .35));
   pointer-events: none; -webkit-user-drag: none; user-select: none;
   animation: gate-chara .5s steps(5) .15s both;
 }
-.gate__res-chara.is-short { height: 56cqw; }
-.gate__res-hello { top: 127cqw; left: 0; right: 0; text-align: center; font-size: 5.6cqw; letter-spacing: .35em; text-indent: .35em; color: var(--kin); }
-.gate__res-main { top: 138cqw; left: 0; right: 0; display: flex; justify-content: center; align-items: baseline; }
-.gate__res-main b { font-size: calc(34cqw * var(--fit, 1)); font-variant-numeric: tabular-nums; }
-.gate__res-main span { font-size: 10cqw; margin-left: .12em; }
+.gate__res-chara.is-short { height: 48cqw; }
+.gate__res-hello { top: 112cqw; left: 0; right: 0; text-align: center; font-size: 10cqw; letter-spacing: .06em; text-indent: .06em; color: #e2bd72; }
+.gate__res-main { top: 131cqw; left: 0; right: 0; display: flex; justify-content: center; align-items: baseline; }
+.gate__res-main b { font-size: calc(27cqw * var(--fit, 1)); font-variant-numeric: tabular-nums; }
+.gate__res-main span { font-size: 8.7cqw; margin-left: .12em; }
 .gate__res-tap { bottom: 2cqw; left: 0; right: 0; text-align: center; font-size: 3.1cqw; letter-spacing: .35em; text-indent: .35em; opacity: .6; animation: gate-tap 1.6s ease-in-out 1s infinite; }
 /* 横長：人物を真ん中に立て、左に縦書きの言葉、右に数字 */
 @media (min-aspect-ratio: 1/1) {
@@ -134,7 +134,7 @@ html.gate-locked body > :not(.gate) { visibility: hidden; }
   .gate__res-moon { top: 7cqw; width: 38cqw; box-shadow: 0 0 10cqw rgb(201 163 92 / .45); }
   .gate__res-chara { bottom: 5.5cqw; height: 44cqw; filter: drop-shadow(0 1.2cqw 0 rgb(0 0 0 / .35)); }
   .gate__res-chara.is-short { height: 29cqw; }
-  .gate__res-hello { top: 26cqw; left: 11cqw; right: auto; translate: 0 -50%; writing-mode: vertical-rl; font-size: 3.6cqw; letter-spacing: .3em; text-indent: 0; }
+  .gate__res-hello { top: 26cqw; left: 11cqw; right: auto; translate: 0 -50%; writing-mode: vertical-rl; font-size: 5.2cqw; letter-spacing: .1em; text-indent: 0; }
   .gate__res-game { top: 17cqw; left: 72cqw; right: 0; writing-mode: horizontal-tb; text-align: center; font-size: 2.8cqw; letter-spacing: .3em; text-indent: .3em; }
   .gate__res-main { top: 23cqw; left: 72cqw; }
   .gate__res-main b { font-size: calc(13cqw * var(--fit, 1)); }
