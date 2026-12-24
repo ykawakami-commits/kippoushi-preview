@@ -59,8 +59,8 @@
     }
 
     return {
-      ask: '樽をたたいて、ふたを割ってください。連打です。',
-      main: 'たたく',
+      ask: '樽を連打して、ふたを割ってください。',
+      main: '連打',
       mount(play) {
         const lid = ctx.img('gameTaruLid');
         play.innerHTML = `<div class="gt" role="img" aria-label="菰樽のふたを木槌でたたく絵">
